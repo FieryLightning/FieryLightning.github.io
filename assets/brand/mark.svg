@@ -1,21 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 64 64">
-  <title>KYUAN sabre K</title>
+  <title>KYUAN: a sabre fencer standing, sabre in hand, mask under the arm</title>
+  <desc>A bare-headed sabreur in a silver lamé jacket stands on a strip lit green and red, the scoring-lamp colours. The right hand holds the sabre low and out, its guard round the knuckles; the left arm tucks the mask against the hip, mesh out.</desc>
   <defs>
-    <linearGradient id="mark-steel" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="mk-steel" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3a4a5c"/>
       <stop offset="0.34" stop-color="#e8f6ff"/>
       <stop offset="0.57" stop-color="#9fb6cc"/>
       <stop offset="1" stop-color="#e8f6ff"/>
     </linearGradient>
+    <linearGradient id="mk-lame" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fa6bc"/>
+      <stop offset="0.45" stop-color="#f2f9ff"/>
+      <stop offset="1" stop-color="#a3b8cc"/>
+    </linearGradient>
+    <clipPath id="mk-mesh"><path d="M41 26.6C41.8 24.8 47.4 24.8 48.2 26.6 48.8 28.8 48.2 31.6 46.4 33.2H42.8C41 31.6 40.4 28.8 41 26.6Z"/></clipPath>
   </defs>
-  <path d="M22.5 28.5 43.5 10.5 56 7.5 27 34.5Z" fill="#1dff8e"/>
-  <path d="M22 29.5 56.5 56 43.5 52.5 21.5 36.5Z" fill="#ff2d55"/>
-  <path d="M21.5 3.5 24.5 40 19.5 40 20 10Z" fill="url(#mark-steel)"/>
-  <path d="M21.5 10 22.5 38" fill="none" stroke="#e8f6ff" stroke-width="0.65"/>
-  <path d="M14.8 41.7C8.5 46.7 12 57.3 20.7 58.1" fill="none" stroke="#9fb6cc" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M19.4 42H24.4V56.8H19.4Z" fill="#3a4a5c"/>
-  <path d="m19.4 45.3 5 1.7m-5 2 5 1.7m-5 2 5 1.7" fill="none" stroke="#9fb6cc" stroke-width="1.1"/>
-  <path d="M13.5 39.5C15.5 37.5 23.7 37.4 28 41.2L27.1 44C24 42.2 17.3 41.3 13.6 43Z" fill="url(#mark-steel)"/>
-  <path d="M18.8 56.5H24.6V60H18.8Z" fill="#e8f6ff"/>
+
+  <!-- the strip underfoot, in scoring-lamp colours -->
+  <path d="M9 58.7H31.6V60.3H10.4Z" fill="#1dff8e"/>
+  <path d="M32.4 58.7H55L53.6 60.3H32.4Z" fill="#ff2d55"/>
+
+  <!-- sabre blade, held low and out -->
+  <path d="M19.66 36.55 20.8 37.19 9 57Z" fill="url(#mk-steel)"/>
+
+  <g stroke="#04060a" stroke-width="0.55" stroke-linejoin="round">
+    <!-- legs: breeches to just below the knee, then socks -->
+    <path d="M25.6 33.6H31.9L31.6 36.8C31.1 40 30.4 42.5 29.9 45.5 29.8 48 29.2 51.5 28.6 55.2H25.9C25.6 51.5 25.3 48.5 25.8 45.5 25.7 41.5 25.4 37.5 25.6 33.6Z" fill="#dfecf7"/>
+    <path d="M38.4 33.6H32.1L32.4 36.8C32.9 40 33.6 42.5 34.1 45.5 34.2 48 34.8 51.5 35.4 55.2H38.1C38.4 51.5 38.7 48.5 38.2 45.5 38.3 41.5 38.6 37.5 38.4 33.6Z" fill="#c9d9e8"/>
+    <path d="M25.7 46.7H29.8M34.2 46.7H38.3" fill="none"/>
+    <path d="M28.8 55H25.6Q23.2 56 22.4 57.7H29.2Z" fill="#9fb6cc"/>
+    <path d="M35.2 55H38.4Q40.8 56 41.6 57.7H34.8Z" fill="#9fb6cc"/>
+    <!-- jacket: the silver lamé of a sabreur -->
+    <path d="M24.6 15.4C27.6 14.3 36.4 14.3 39.4 15.4 40.6 15.9 41 17 40.8 18.2L38.6 29 38.4 34C35.4 35 28.6 35 25.6 34L25.4 29 23.2 18.2C23 17 23.4 15.9 24.6 15.4Z" fill="url(#mk-lame)"/>
+    <!-- head, bare: the mask is off -->
+    <path d="M30.4 11.6H33.6V14.8H30.4Z" fill="#c9d9e8"/>
+    <path d="M29.4 14.2H34.6L35 15.8H29Z" fill="#f2f9ff"/>
+    <ellipse cx="32" cy="8.4" rx="3.5" ry="4.1" fill="#e8f6ff"/>
+    <path d="M28.4 8.6C28 4.6 30 3.7 32.2 3.7 34.6 3.7 36.2 5 35.8 8.4 35.2 6.8 33.6 6.5 32.6 6 31.8 7 30.2 7.4 28.4 8.6Z" fill="#3a4a5c"/>
+    <!-- mask arm, the upper arm only: the forearm is behind the mask -->
+    <path d="M39.4 15.4C41.4 16 42.3 18 42.4 20.5L43.6 26.5 40.6 27.4 39.6 22 38.8 20.5Z" fill="url(#mk-lame)"/>
+  </g>
+
+  <!-- the mask, mesh out, tucked at the hip -->
+  <g transform="rotate(-10 44.6 31)" stroke-linejoin="round">
+    <path d="M41.6 32.6H47.6C48.8 34.4 49.6 36 49.8 37.4 46.4 38.4 42.8 38.4 39.4 37.4 39.6 36 40.4 34.4 41.6 32.6Z" fill="url(#mk-lame)" stroke="#04060a" stroke-width="0.55"/>
+    <path d="M41 26.6C41.8 24.8 47.4 24.8 48.2 26.6 48.8 28.8 48.2 31.6 46.4 33.2H42.8C41 31.6 40.4 28.8 41 26.6Z" fill="#0a0f17"/>
+    <g clip-path="url(#mk-mesh)" stroke="#9fb6cc" stroke-opacity="0.5" stroke-width="0.3">
+      <path d="M40 26H50M40 27.2H50M40 28.4H50M40 29.6H50M40 30.8H50M40 32H50"/>
+      <path d="M41.6 24V34M42.8 24V34M44 24V34M45.2 24V34M46.4 24V34M47.6 24V34"/>
+    </g>
+    <path d="M41 26.6C41.8 24.8 47.4 24.8 48.2 26.6 48.8 28.8 48.2 31.6 46.4 33.2H42.8C41 31.6 40.4 28.8 41 26.6Z" fill="none" stroke="#e8f6ff" stroke-width="0.8"/>
+  </g>
+  <!-- the glove holding it by the bib -->
+  <rect x="38.6" y="35.4" width="3.2" height="2.9" rx="1.2" fill="#e8f6ff" stroke="#04060a" stroke-width="0.55"/>
+
+  <!-- sword arm, gauntlet and fist -->
+  <g stroke="#04060a" stroke-width="0.55" stroke-linejoin="round">
+    <path d="M24.6 15.4C22.6 16 21.9 18 21.7 20.5L20.6 26 20.2 31.8H23.1L23.6 26.4 24.6 21.4 25.2 20.4Z" fill="url(#mk-lame)"/>
+    <path d="M19.8 31.4H23.4L23.2 33.6H20Z" fill="#c9d9e8"/>
+    <rect x="19.9" y="33.1" width="3.3" height="3" rx="1.2" fill="#e8f6ff"/>
+  </g>
+  <!-- the sabre's guard: a cup at the blade, a bow over the knuckles -->
+  <path d="M18.4 36.5C15.2 34.2 15.9 29.9 21.6 30.4 18.8 31.2 17.9 33.6 19.9 36Z" fill="url(#mk-steel)" stroke="#04060a" stroke-width="0.45" stroke-linejoin="round"/>
+  <ellipse cx="20.2" cy="36.9" rx="2.5" ry="0.9" transform="rotate(29 20.2 36.9)" fill="#dbe7f2" stroke="#04060a" stroke-width="0.45"/>
 </svg>

@@ -1,8 +1,8 @@
-import { profile, projects, loadout } from './data.js?v=13';
-import { createField } from './field.js?v=13';
-import { createBlade } from './blade.js?v=13';
-import { sfx } from './audio.js?v=13';
-import { createTerminal } from './terminal.js?v=13';
+import { profile, projects, loadout } from './data.js?v=14';
+import { createField } from './field.js?v=14';
+import { createBlade } from './blade.js?v=14';
+import { sfx } from './audio.js?v=14';
+import { createTerminal } from './terminal.js?v=14';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

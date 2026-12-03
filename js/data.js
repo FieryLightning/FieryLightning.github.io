@@ -16,7 +16,7 @@ export const profile = {
   email: '', // optional: add an address to show a "mail" button in the Salute section
   education: 'CS graduate, University of Wisconsin–Madison',
   educationShort: 'CS graduate, UW–Madison',
-  role: 'I build AI tools, apps & platforms',
+  role: 'I built tools, apps, and platforms',
   weapon: 'Sabre',
   bio: [
     'Sabre is the fastest weapon in fencing: the whole target above the waist is open, the edge counts as much as the point, and the fencer who commits first holds right of way.',
@@ -26,7 +26,7 @@ export const profile = {
 // Wording used only by the home page (index.html). Projects, tools and
 // contact details are shared with On the Piste (piste.html).
 export const home = {
-  line: 'I studied computer science at UW–Madison. I build AI tools, apps and platforms.',
+  line: 'I studied computer science at UW–Madison. I built tools, apps, and platforms.',
   coda: 'I also fence sabre.',
 };
 
