@@ -535,5 +535,23 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 
 /* the switch back to the home page in the HUD: a scrap of its paper */
-:root { --paper: #f3eee4; }
+:root { --paper: #f3eee4; --vermillion: #c2412d; }
 .hud-paper { display: inline-block; width: 11px; height: 13px; background: var(--paper); rotate: -8deg; box-shadow: 2px 2px 0 rgba(243, 238, 228, .25); }
+
+/* the exit at the bottom: the home page's paper, serif and seal */
+.end-exit-row { display: flex; justify-content: center; margin: 36px 0 0; }
+.end-exit {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 22px 10px 12px; border-radius: 999px;
+  background: radial-gradient(ellipse at 70% 40%, transparent 40%, rgba(120, 92, 52, .12)), var(--paper);
+  color: #1c1a17; text-decoration: none;
+  font: 400 21px/1 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 10px 30px -12px rgba(243, 238, 228, .35);
+  transition: box-shadow .4s var(--ease), translate .4s var(--ease);
+}
+.end-exit:hover, .end-exit:focus-visible { translate: 0 -1px; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 0 0 1px rgba(194, 65, 45, .55), 0 12px 34px -10px rgba(243, 238, 228, .45); }
+.end-seal {
+  display: grid; place-items: center; width: 26px; height: 26px; rotate: -6deg;
+  background: var(--vermillion); color: var(--paper); border-radius: 3px;
+  font: 600 10px/1 var(--mono); font-style: normal; letter-spacing: .06em;
+}

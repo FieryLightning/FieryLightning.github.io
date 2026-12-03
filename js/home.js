@@ -6,7 +6,7 @@
 //     position, threading through the margins and the drawings
 // ─────────────────────────────────────────────────────────────
 
-import { profile, projects, loadout, home } from './data.js?v=15';
+import { profile, projects, loadout, home } from './data.js?v=16';
 
 // the ?v= this script was loaded with; drawings are fetched with the same one
 // so a page never mixes files from two deploys (GitHub Pages caches for 10 min)
