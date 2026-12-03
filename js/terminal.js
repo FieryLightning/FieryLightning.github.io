@@ -124,13 +124,6 @@ export function createTerminal({ root, profile, projects, loadout, actions }) {
         print('<span class="t-g">⚔ allez!</span> <span class="t-m">— attack in preparation… touché.</span>');
       },
     },
-    drill: {
-      desc: 'reflex drill',
-      run() {
-        print('<span class="t-c">→ to the drill. en garde.</span>');
-        setTimeout(() => { close(); actions.drill(); }, 350);
-      },
-    },
     sound: {
       desc: 'sound on|off',
       run([v]) {
@@ -146,11 +139,11 @@ export function createTerminal({ root, profile, projects, loadout, actions }) {
         window.open(profile.githubUrl, '_blank', 'noopener');
       },
     },
-    off: {
-      desc: 'leave the strip: Off the Piste mode',
+    home: {
+      desc: 'leave the strip: back to the home page',
       run() {
-        print('→ off the piste. <span class="t-m">ink and paper…</span>');
-        setTimeout(() => { location.href = 'off/'; }, 420);
+        print('→ leaving the strip. <span class="t-m">ink and paper…</span>');
+        setTimeout(() => { location.href = './'; }, 420);
       },
     },
     history: { desc: 'command history', run() { history.forEach((h, i) => print(`  <span class="t-m">${i + 1}</span>  ${esc(h)}`)); } },
@@ -167,6 +160,7 @@ export function createTerminal({ root, profile, projects, loadout, actions }) {
   };
   COMMANDS['flèche'] = COMMANDS.fleche;
   COMMANDS.hi = COMMANDS.hello;
+  COMMANDS.off = { ...COMMANDS.home, hidden: true };
   COMMANDS.apps = { ...COMMANDS.ls, hidden: true };
   COMMANDS.fence = { ...COMMANDS.allez, hidden: true };
 

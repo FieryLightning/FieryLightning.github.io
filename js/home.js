@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────
-//  Off the Piste. Content comes from ../js/data.js, shared with
-//  the main page. The only motion is ink:
+//  Home page. Content comes from data.js, shared with On the
+//  Piste (piste.html). The only motion is ink:
 //   · each drawing sketches itself, path by path, in pen order
 //   · one thread runs the page; its tip follows your reading
 //     position, threading through the margins and the drawings
 // ─────────────────────────────────────────────────────────────
 
-import { profile, projects, loadout, offPiste } from '../js/data.js?v=12';
+import { profile, projects, loadout, home } from './data.js?v=13';
 
 // the ?v= this script was loaded with; drawings are fetched with the same one
 // so a page never mixes files from two deploys (GitHub Pages caches for 10 min)
@@ -25,7 +25,7 @@ const priv = projects.filter((p) => !p.url);
 
 // ── content ──────────────────────────────────────────────────
 function fill() {
-  $('#hero-line').textContent = offPiste.line;
+  $('#hero-line').textContent = home.line;
 
   $('#works-sub').textContent =
     `${cap(say(projects.length))} projects. ${cap(say(live.length))} ${live.length === 1 ? 'is' : 'are'} live` +
@@ -56,7 +56,7 @@ function fill() {
       <ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </div>`).join('');
 
-  $('#coda').textContent = offPiste.coda;
+  $('#coda').textContent = home.coda;
   const sign = [`<a class="u" href="${esc(profile.githubUrl)}" target="_blank" rel="noopener">github.com/${esc(profile.github)}</a>`];
   if (profile.email) sign.push(`<a class="u" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`);
   $('#sign-links').innerHTML = `Contact: ${sign.join(' or ')}`;
@@ -90,7 +90,7 @@ const SEAL = `<svg viewBox="0 0 100 100">
 const inkCache = new Map();
 async function loadInk(fig) {
   const name = fig.dataset.ink;
-  if (!inkCache.has(name)) inkCache.set(name, fetch(`../assets/ink/${name}.svg${VERSION}`).then((r) => (r.ok ? r.text() : '')));
+  if (!inkCache.has(name)) inkCache.set(name, fetch(`assets/ink/${name}.svg${VERSION}`).then((r) => (r.ok ? r.text() : '')));
   const svgText = await inkCache.get(name);
   if (!svgText) return;
   fig.innerHTML = svgText;

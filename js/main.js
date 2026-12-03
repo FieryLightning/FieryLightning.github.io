@@ -1,11 +1,8 @@
-import { profile, projects, loadout } from './data.js?v=12';
-import { createField } from './field.js?v=12';
-import { createBlade } from './blade.js?v=12';
-import { sfx } from './audio.js?v=12';
-import { renderSeg } from './seg.js?v=12';
-import { createTerminal } from './terminal.js?v=12';
-import { createDrill } from './reflex.js?v=12';
-import { waitForGate } from './gate.js?v=12';
+import { profile, projects, loadout } from './data.js?v=13';
+import { createField } from './field.js?v=13';
+import { createBlade } from './blade.js?v=13';
+import { sfx } from './audio.js?v=13';
+import { createTerminal } from './terminal.js?v=13';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,20 +11,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const pad2 = (n) => String(n).padStart(2, '0');
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ICONS = 'assets/icons.svg';
 const icon = (id, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="${ICONS}#${id}"></use></svg>`;
 const host = (u) => { try { return new URL(u).host + new URL(u).pathname.replace(/\/$/, ''); } catch { return u; } };
-
-const live = projects.filter((p) => p.url);
-const priv = projects.filter((p) => !p.url);
 
 // ── shared pointer state ─────────────────────────────────────
 const pointer = { x: innerWidth * 0.5, y: innerHeight * 0.5, vx: 0, vy: 0, t: performance.now(), inside: false, type: 'mouse' };
 
 // ── engines ──────────────────────────────────────────────────
 // The GPU field is built after first paint so shader compilation never
-// delays the intro (all callers use `field?.`).
+// delays the projects (all callers use `field?.`).
 let field = null;
 function bootField() {
   const fail = () => { field = null; html.classList.add('no-webgl'); };
@@ -59,7 +52,7 @@ addEventListener('pointerdown', (e) => {
   pointer.x = e.clientX;
   pointer.y = e.clientY;
   pointer.t = performance.now();
-  if (e.target.closest('#term, .drill-box')) return;
+  if (e.target.closest('#term')) return;
   field?.shock(e.clientX, e.clientY, 1);
   blade.burst(e.clientX, e.clientY, 14);
   if (!e.target.closest('a, button, input, [role="button"], .card')) sfx.parry();
@@ -68,43 +61,13 @@ addEventListener('keydown', () => sfx.unlock(), { passive: true });
 // a touch only counts as a user gesture when the finger lifts, so wake audio there too
 addEventListener('pointerup', () => sfx.unlock(), { passive: true });
 
-// ── hero ─────────────────────────────────────────────────────
-$('#hero-name-sr').textContent = profile.handle;
-$$('.sn-a, .sn-b').forEach((el) => { el.textContent = profile.handle; });
-$('#hero-role').textContent = `${profile.role}.`;
-
-function slashName() {
-  const n = $('#name');
-  if (!n) return;
-  n.classList.remove('slashing');
-  void n.offsetWidth;
-  n.classList.add('slashing');
-  const r = n.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const k = (0.22 * r.height) / r.width;
-  blade.slash(r.left - 60, r.top + r.height * 0.64 + 60 * k, r.right + 60, r.top + r.height * 0.42 - 60 * k, { dur: 200, width: 3 });
-  sfx.shing(1);
-}
-$('#name').addEventListener('click', slashName);
-
+// ── cuts ─────────────────────────────────────────────────────
 function screenSlash() {
   const y0 = innerHeight * (0.7 + Math.random() * 0.2), y1 = innerHeight * (0.1 + Math.random() * 0.2);
   blade.slash(-40, y0, innerWidth + 40, y1, { dur: 240, width: 4 });
   field?.shock(innerWidth / 2, (y0 + y1) / 2, 1.4);
   sfx.shing(1);
-  slashName();
 }
-
-// scoreboard
-renderSeg($('#sb-red'), pad2(priv.length));
-renderSeg($('#sb-green'), pad2(live.length));
-const born = performance.now();
-const tickClock = () => {
-  const s = Math.floor((performance.now() - born) / 1000);
-  renderSeg($('#clock'), `${pad2(Math.min(99, Math.floor(s / 60)))}:${pad2(s % 60)}`);
-};
-tickClock();
-setInterval(tickClock, 1000);
 
 // ── arsenal ──────────────────────────────────────────────────
 
@@ -239,21 +202,11 @@ const term = createTerminal({
     slash: screenSlash,
     touch: () => sfx.touch(),
     denied: () => sfx.denied(),
-    drill: () => { $('#drill').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); setTimeout(() => drill.start(), 700); },
     sound: (on) => setSound(on),
     soundEnabled: () => sfx.enabled,
   },
 });
 $$('[data-open-term]').forEach((b) => b.addEventListener('click', () => term.toggle()));
-
-// ── drill ────────────────────────────────────────────────────
-const drill = createDrill($('#drill'), {
-  sfx, renderSeg,
-  onFinish: ({ avg }) => {
-    toast(`DRILL COMPLETE · ${avg} ms average`);
-    if (avg < 230) screenSlash();
-  },
-});
 
 // ── sound toggle ─────────────────────────────────────────────
 const sndBtn = $('#snd');
@@ -297,8 +250,8 @@ function toast(text) {
 }
 
 // ── piste navigation (scroll position as a fencer on the strip) ──
-const SECTIONS = ['en-garde', 'arsenal', 'salle', 'drill', 'salute'];
-const ANCHORS = [1, 4, 7, 10, 13].map((m) => m / 14); // metres along a 14 m piste
+const SECTIONS = ['arsenal', 'salle', 'salute'];
+const ANCHORS = [2, 7, 12].map((m) => m / 14); // metres along a 14 m piste
 const nav = $('.piste-nav');
 const navLinks = $$('.piste-nav a');
 let tops = [];
@@ -348,8 +301,6 @@ function loop(now) {
   const sy = scrollY;
   if (sy !== lastSY) {
     field?.scroll((sy - lastSY) / Math.max(dt, 1 / 240));
-    // full intensity behind the hero, calmer behind reading sections
-    field?.setGain((reduced ? 0.7 : 1) * (0.55 + 0.45 * Math.max(0, 1 - sy / innerHeight)));
     updatePiste();
     moving = now;
     nav.dataset.moving = 'true';
@@ -365,55 +316,9 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 
-
-// ── intro: "En garde. Prêts ? Allez !" ───────────────────────
-async function intro() {
-  const el = $('#intro');
-  const seen = html.classList.contains('intro-seen');
-  if (!el || seen || reduced) { el?.remove(); return afterIntro(true); }
-  // wall-clock timing (not frame counting) so the referee's rhythm holds on slow devices
-  let skipped = false;
-  let onSkip;
-  const skipP = new Promise((r) => { onSkip = r; });
-  const skip = () => { skipped = true; onSkip(); };
-  addEventListener('keydown', skip, { once: true });
-  el.addEventListener('pointerdown', skip, { once: true });
-  const wait = (ms) => (skipped ? Promise.resolve() : Promise.race([sleep(ms), skipP]));
-  const call = $('#intro-call');
-  await wait(260);
-  call.textContent = 'EN GARDE';
-  call.className = 'intro-call show';
-  await wait(560);
-  call.textContent = 'PRÊTS ?';
-  call.className = 'intro-call show';
-  await wait(520);
-  call.textContent = 'ALLEZ !';
-  call.className = 'intro-call show go';
-  el.classList.add('lit');
-  sfx.allez();
-  await wait(360);
-  el.classList.add('split');
-  blade.slash(-60, innerHeight * 0.78, innerWidth + 60, innerHeight * 0.22, { dur: 200, width: 4 });
-  sfx.shing(1);
-  try { sessionStorage.setItem('ky-intro', '1'); } catch { /* ignore */ }
-  await sleep(240);
-  afterIntro(false);
-  await sleep(620);
-  el.remove();
-}
-
-function afterIntro(quick) {
-  html.classList.add('ready');
-  setTimeout(() => {
-    $('.scorebox').classList.add('lit');
-    if (!reduced) slashName();
-    field?.shock(innerWidth * 0.3, innerHeight * 0.45, 1.2);
-  }, quick ? 350 : 60);
-}
-
 updatePiste();
-// the chooser comes first: the intro and the GPU field start only for this mode
-waitForGate({ onChoose: (m) => { if (m === 'piste') sfx.shing(0.8); } }).then(() => {
-  intro();
-  requestAnimationFrame(() => setTimeout(bootField, 0));
-});
+// the field stays calm behind the projects: they come first
+requestAnimationFrame(() => setTimeout(() => {
+  bootField();
+  field?.setGain(reduced ? 0.4 : 0.55);
+}, 0));

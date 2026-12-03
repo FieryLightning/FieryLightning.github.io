@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   KYUAN · OFF THE PISTE
+   KYUAN · HOME
    Ink on warm paper. One line runs the length of the page and
    draws as you read; each build is sketched as you reach it.
    ───────────────────────────────────────────────────────────── */
@@ -164,8 +164,7 @@ h2 { margin: 0; font: 400 clamp(54px, 7.6vw, 116px)/.92 var(--serif); letter-spa
   .plate { grid-template-columns: minmax(0, 1fr); padding-top: 13vh; gap: 28px; }
   .plate .ink, .plate.flip .ink { order: 0; max-width: 380px; justify-self: start; }
   .plate-desc { font-size: 17.5px; }
-  .bar-mode span { display: none; }
-  .bar-mode { padding: 9px 12px; }
+  .bar { padding-top: 14px; padding-bottom: 14px; }
 }
 @media (max-width: 520px) {
   .tools { grid-template-columns: minmax(0, 1fr); }

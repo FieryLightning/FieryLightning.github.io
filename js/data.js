@@ -23,9 +23,9 @@ export const profile = {
   ],
 };
 
-// Wording used only by the calm mode, Off the Piste (off/). Projects,
-// tools and contact details are shared with the main page.
-export const offPiste = {
+// Wording used only by the home page (index.html). Projects, tools and
+// contact details are shared with On the Piste (piste.html).
+export const home = {
   line: 'I studied computer science at UW–Madison. I build AI tools, apps and platforms.',
   coda: 'I also fence sabre.',
 };
