@@ -19,7 +19,7 @@ export const profile = {
   role: 'I built tools, apps, and platforms',
   weapon: 'Sabre',
   bio: [
-    'Sabre is the fastest weapon in fencing: the whole target above the waist is open, the edge counts as much as the point, and the fencer who commits first holds right of way.',
+    'Sport: sabre fencing, the fastest of the three fencing weapons. That speed is built in practice: set a goal, commit to it, put in the work, and learn from every loss. I build software the same way.',
   ],
 };
 

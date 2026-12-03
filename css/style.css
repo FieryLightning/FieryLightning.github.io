@@ -365,7 +365,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .noscript-list a { color: var(--green); }
 
 /* ── salle ──────────────────────────────────────────────────── */
-.salle-grid { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.salle-grid { display: grid; grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
 .pcard {
   position: relative;
   background: linear-gradient(170deg, rgba(16, 23, 34, .95), rgba(6, 9, 14, .97));
@@ -374,7 +374,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 .pcard-top { display: flex; justify-content: space-between; padding: 12px 16px; font: 600 10px var(--mono); letter-spacing: .24em; color: var(--muted); border-bottom: 1px solid var(--line); }
 .pcard-art {
-  position: relative; height: 250px; display: grid; place-items: center; overflow: hidden;
+  position: relative; height: 160px; display: grid; place-items: center; overflow: hidden;
   background:
     radial-gradient(circle at 50% 60%, rgba(29, 255, 142, .14), transparent 60%),
     linear-gradient(rgba(127, 227, 255, .05) 1px, transparent 1px) 0 0 / 22px 22px,
@@ -382,30 +382,30 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   border-bottom: 1px solid var(--line);
 }
 .pcard-art::after {
-  content: ''; position: absolute; left: 8%; right: 8%; bottom: 34px; height: 6px;
+  content: ''; position: absolute; left: 10%; right: 10%; bottom: 22px; height: 4px;
   border: 1px solid rgba(127, 227, 255, .3);
   background: linear-gradient(90deg, rgba(255, 45, 85, .4) 0 14%, transparent 14% 86%, rgba(255, 45, 85, .4) 86%);
 }
-.pcard-ring { position: absolute; width: 200px; height: 200px; border-radius: 50%; border: 1px dashed rgba(127, 227, 255, .25); animation: spin 30s linear infinite; }
-.pcard-ring::before { content: ''; position: absolute; inset: 18px; border-radius: 50%; border: 1px solid rgba(29, 255, 142, .18); }
+.pcard-ring { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 1px dashed rgba(127, 227, 255, .25); animation: spin 30s linear infinite; }
+.pcard-ring::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; border: 1px solid rgba(29, 255, 142, .18); }
 .pcard-fencer {
-  position: relative; z-index: 1; width: min(280px, 90%); height: 160px; margin-bottom: 18px;
+  position: relative; z-index: 1; width: min(170px, 85%); height: 96px; margin-bottom: 12px;
   background: linear-gradient(180deg, #ffffff, #b7dcf5 60%, #7fe3ff);
   -webkit-mask: url(../assets/art/fencer-guard.svg) center bottom / contain no-repeat;
   mask: url(../assets/art/fencer-guard.svg) center bottom / contain no-repeat;
-  filter: drop-shadow(0 0 16px rgba(127, 227, 255, .45));
+  filter: drop-shadow(0 0 10px rgba(127, 227, 255, .4));
   transition: -webkit-mask-image 0s, mask-image 0s;
 }
 .pcard:hover .pcard-fencer {
   -webkit-mask-image: url(../assets/art/fencer-lunge.svg);
   mask-image: url(../assets/art/fencer-lunge.svg);
 }
-.pcard-mark { position: absolute; top: 14px; right: 14px; opacity: .9; }
-.pcard-stats { margin: 0; padding: 6px 16px 14px; }
-.pcard-stats div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.pcard-mark { position: absolute; top: 10px; right: 10px; opacity: .9; }
+.pcard-stats { margin: 0; padding: 4px 14px 10px; }
+.pcard-stats div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .pcard-stats div:last-child { border-bottom: 0; }
 .pcard-stats dt { font: 600 10px/1.6 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.pcard-stats dd { margin: 0; font: 500 14px/1.5 var(--body); color: var(--steel); text-align: right; }
+.pcard-stats dd { margin: 0; font: 500 13px/1.5 var(--body); color: var(--steel); text-align: right; }
 .pcard-stats a { color: var(--blade); }
 
 .bio p { font-size: 17.5px; line-height: 1.72; color: var(--text); max-width: 66ch; }
@@ -431,7 +431,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .salute-inner { max-width: 900px; }
 .salute-big { font: 700 clamp(60px, 11vw, 168px)/.9 var(--display); letter-spacing: -.01em; color: var(--steel); margin: 18px 0 24px; }
 .salute-big span { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(127, 227, 255, .65); }
-.salute-inner p { font-size: 18px; line-height: 1.6; max-width: 54ch; }
 .salute-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .salute-cta .btn { text-transform: none; letter-spacing: .06em; }
 /* the sabre closes the page */
@@ -510,7 +509,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 /* ── responsive ─────────────────────────────────────────────── */
 @media (max-width: 1060px) {
   .salle-grid { grid-template-columns: minmax(0, 1fr); }
-  .pcard { max-width: 520px; }
+  .pcard { max-width: 280px; }
 }
 @media (max-width: 760px) {
   .hud { gap: 14px; height: 56px; }

@@ -37,10 +37,10 @@ Logos go in `assets/logos/`. Each project also gets an ink drawing on the home p
 
 ## Cache versions
 
-GitHub Pages lets browsers reuse files for 10 minutes, so right after a deploy a visitor can get the new HTML with an old script. Every CSS/JS link and import carries the same version number (`?v=N` in the `.html` and `.js` files). After changing any CSS or JS, raise it by one everywhere in one go, for example from 14 to 15:
+GitHub Pages lets browsers reuse files for 10 minutes, so right after a deploy a visitor can get the new HTML with an old script. Every CSS/JS link and import carries the same version number (`?v=N` in the `.html` and `.js` files). After changing any CSS or JS, raise it by one everywhere in one go, for example from 15 to 16:
 
 ```bash
-grep -rl '?v=14' --include='*.html' --include='*.js' . | xargs sed -i '' 's/?v=14/?v=15/g'
+grep -rl '?v=15' --include='*.html' --include='*.js' . | xargs sed -i '' 's/?v=15/?v=16/g'
 ```
 
 ## Preview locally
